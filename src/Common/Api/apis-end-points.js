@@ -1,10 +1,11 @@
 // this is our base url or machine api: VITE_API_BASE_URL from .env / .env.production
-// (e.g. VITE_API_BASE_URL=http://localhost); the local backend (Services/run-local.ps1) by default
-const baseURL = import.meta.env.VITE_API_BASE_URL || "http://localhost";
+// (e.g. VITE_API_BASE_URL=http://192.168.18.243); the local backend (Services/run-local.ps1) by default
+const baseURL = import.meta.env.VITE_API_BASE_URL || "http://192.168.18.243";
 // this is our service URLs
 const authenticationServiceURL = ":9020/ERM_Auth";
 const findCustomerFromMisysServiceURL = ":9025/NBA_CustomerSearch"; // was WOF_Search :9012
-const findCustomerAccountDetailsFromMisysServiceURL = ":9025/NBA_CustomerSearch"; // WOF only, NBA has no FindAccountDetails
+const findCustomerAccountDetailsFromMisysServiceURL =
+  ":9025/NBA_CustomerSearch"; // WOF only, NBA has no FindAccountDetails
 const WriteOffServiceURL = ":9023/NBA_Persist"; // was WOF_Persist :9013 (only dead WOF code uses it)
 const ApprovalsServiceURL = ":9022/NBA_Approval";
 const reportsURL = ":9024/NBA_Reports";
