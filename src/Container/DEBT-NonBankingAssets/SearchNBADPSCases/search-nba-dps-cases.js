@@ -211,7 +211,7 @@ const SearchNBADPSCasesDEBT = () => {
       ),
     },
     {
-      title: "Misys Code",
+      title: "Bank Code",
       dataIndex: "miSysCode",
       key: "miSysCode",
       align: "center",
@@ -417,13 +417,13 @@ const SearchNBADPSCasesDEBT = () => {
         <Row gutter={[16, 16]}>
           <Col xl={6} lg={6} sm={24}>
           <label>
-              <b className={styles["DEBTSearchNbaFonts"]}>Misys Code</b>
+              <b className={styles["DEBTSearchNbaFonts"]}>Bank Code</b>
             </label>
             <TextField
               name={"MiSysCode"}
               fullWidth
               // label="Misys Code"
-              placeholder={"Misys Code"}
+              placeholder={"Bank Code"}
               size="small"
               value={searchData.MiSysCode}
               change={(e) => handleSearch(e)}

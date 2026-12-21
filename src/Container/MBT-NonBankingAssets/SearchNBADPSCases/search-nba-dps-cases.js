@@ -229,7 +229,7 @@ const SearchNBADPSCasesMBT = () => {
       ),
     },
     {
-      title: "Misys Code",
+      title: "Bank Code",
       dataIndex: "miSysCode",
       key: "miSysCode",
       align: "center",
@@ -404,13 +404,13 @@ const SearchNBADPSCasesMBT = () => {
         <Row gutter={[16, 16]}>
           <Col xl={6} lg={6} sm={24}>
             <label>
-              <b className={styles["seacrhNbalabels"]}>Misys Code</b>
+              <b className={styles["seacrhNbalabels"]}>Bank Code</b>
             </label>
             <TextField
               name={"MiSysCode"}
               fullWidth
               // label="Misys Code"
-              placeholder={"Misys Code"}
+              placeholder={"Bank Code"}
               size="small"
               value={searchData.MiSysCode}
               change={(e) => handleSearch(e)}

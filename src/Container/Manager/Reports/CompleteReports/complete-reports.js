@@ -298,7 +298,7 @@ const CompleteReports = () => {
               </Col>
               <Col xl={8} lg={8} sm={24}>
                 <label>
-                  <b>MISYS Customer Code</b>
+                  <b>Bank Customer Code</b>
                 </label>
                 <br />
                 <TextField

@@ -13,6 +13,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { signIn } from "../../../store/actions/auth-actions";
 import Helper from "../../../Common/Functions/history_logout";
 import { clearestateBackbutton } from "./../../../store/actions/auth-actions";
+import { APP_NAME } from "../../../Common/app-name";
+import ErrorBar from "../SignUp/ErrorBar/error-bar";
 const Login = () => {
   const auth = useSelector((state) => state.auth);
   const ui = useSelector((state) => state.ui);
@@ -30,6 +32,8 @@ const Login = () => {
     message: "",
   });
   const [showPassword, setShowPassword] = useState(false);
+  // inline field errors, as in the FRMU login (no auto-disappearing message)
+  const [errors, setErrors] = useState({ UserName: "", Password: "" });
   const setCredentialHandler = (e) => {
     if (e.target.name === "Password") {
       let numChars = e.target.value;
@@ -47,18 +51,15 @@ const Login = () => {
     }
   };
   const validateHandler = (e) => {
-    // always stay on the page: an empty submit used to reload it before the
-    // "enter all credentials" notification could show
+    // always stay on the page: an empty submit would otherwise reload it
     e.preventDefault();
-    if (credentials.UserName === "" || credentials.Password === "") {
-      setOpen({
-        ...open,
-        open: true,
-        message: "Please Enter All Credentials",
-      });
-    } else {
-      dispatch(signIn(credentials, navigate));
-    }
+    const newErrors = {
+      UserName: credentials.UserName.trim() === "" ? "Please enter LDAP ID" : "",
+      Password: credentials.Password === "" ? "Password must not be empty" : "",
+    };
+    setErrors(newErrors);
+    if (newErrors.UserName || newErrors.Password) return;
+    dispatch(signIn(credentials, navigate));
   };
 
 
@@ -132,7 +133,8 @@ const Login = () => {
     <>
       <AuthLayout mode="login">
         <form onSubmit={(e) => validateHandler(e)} className={styles.form}>
-          <h1 className={styles.formTitle}>Sign in to NBA</h1>
+          <h1 className={styles.formTitle}>{APP_NAME}</h1>
+          <h1 className={styles.formTitle}>Sign in to the Portal</h1>
           <p className={styles.formSubtitle}>Use your LDAP User ID and password</p>
 
           <Input
@@ -145,8 +147,10 @@ const Login = () => {
             ref={UserIDInput}
             autoComplete="off"
             className={styles.field}
+            status={errors.UserName ? "error" : ""}
           />
           <Input
+            status={errors.Password ? "error" : ""}
             name="Password"
             size="large"
             placeholder="Password"
@@ -165,6 +169,10 @@ const Login = () => {
             className={`${styles.field} ${showPassword ? "" : styles.passwordInputField}`}
             type="text"
           />
+          {errors.UserName && <ErrorBar errorText={errors.UserName} />}
+          {errors.Password && !errors.UserName && (
+            <ErrorBar errorText={errors.Password} />
+          )}
 
           {!auth.isLoggedIn && auth.ResponseMessage !== "" ? (
             <div className={styles.error + " " + styles.fade}>

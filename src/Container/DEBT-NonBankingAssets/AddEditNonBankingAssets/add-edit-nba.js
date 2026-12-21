@@ -2577,7 +2577,7 @@ const AddEditNBAAssetsDEBT = () => {
       setMysisError(true);
       setOpen({
         flag: true,
-        message: "Please Add Misys Customer Details",
+        message: "Please Add Bank Customer Details",
       });
     }
   };
@@ -2633,7 +2633,7 @@ const AddEditNBAAssetsDEBT = () => {
       setCustomer1DetailsField(false);
       setOpen({
         flag: true,
-        message: "Please Add Misys Customer Details",
+        message: "Please Add Bank Customer Details",
       });
     }
   };
@@ -4358,7 +4358,7 @@ const AddEditNBAAssetsDEBT = () => {
           console.log("SearchCustomerMysis", falg);
           setOpen({
             flag: true,
-            message: "Misys Code already searched",
+            message: "Bank Code already searched",
           });
         }
       } else {
@@ -4380,7 +4380,7 @@ const AddEditNBAAssetsDEBT = () => {
       setCustomer1DetailsField(false);
       setOpen({
         flag: true,
-        message: "Enter MisysCode",
+        message: "Enter Bank Code",
       });
     }
   };
@@ -4778,7 +4778,7 @@ const AddEditNBAAssetsDEBT = () => {
                         console.log("saveData");
                         setOpen({
                           flag: true,
-                          message: "Please enter atleast one misys data",
+                          message: "Please enter atleast one bank data",
                         });
                       } else {
                         await NBACCtem.push(customerSection);
@@ -4942,7 +4942,7 @@ const AddEditNBAAssetsDEBT = () => {
                         console.log("saveData");
                         setOpen({
                           flag: true,
-                          message: "Please enter atleast one misys data",
+                          message: "Please enter atleast one bank data",
                         });
                       } else {
                         await NBACCtem.push(customerSection);
@@ -5114,7 +5114,7 @@ const AddEditNBAAssetsDEBT = () => {
                 console.log("saveData");
                 setOpen({
                   flag: true,
-                  message: "Please enter atleast one misys data",
+                  message: "Please enter atleast one bank data",
                 });
               } else {
                 await NBACCtem.push(customerSection);
@@ -5375,7 +5375,7 @@ const AddEditNBAAssetsDEBT = () => {
               <div>
                 <InputWithBtn
                   isUpperCase={true}
-                  label="Misys Customer Code"
+                  label="Bank Customer Code"
                   fullWidth
                   textFieldSize="small"
                   autoComplete="off"
@@ -5477,7 +5477,7 @@ const AddEditNBAAssetsDEBT = () => {
                   />
                 ) : (
                   <Button
-                    text={"Add Another Misys Code"}
+                    text={"Add Another Bank Code"}
                     icon={<AddIcon />}
                     applyClass="btnSecondarySolid"
                     size="large"

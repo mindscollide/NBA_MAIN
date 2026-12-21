@@ -295,7 +295,7 @@ const SaveRecord = ({
           <Row gutter={[16, 16]}>
             <Col xl={6} lg={6} sm={24} xs={24}>
               <TextField
-                label="Misys Customer Code"
+                label="Bank Customer Code"
                 disable
                 value={InformationSection.MisysCode}
                 fullWidth

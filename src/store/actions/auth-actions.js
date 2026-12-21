@@ -4,7 +4,6 @@ import { authenticationApi } from "../../Common/Api/apis-end-points";
 import {
   authenticationRequestConfigs,
   authenticationRefreshToken,
-  validateemail,
   validateemailandpassword,
   signuprequest,
   RoleList,
@@ -66,13 +65,6 @@ const validateEmailAddressSuccess = (response, message) => {
     message: message,
   };
 };
-const validateEmailAddressFail = (response, message) => {
-  return {
-    type: actions.VALIDATE_EMAIL_ADDRESS_FAIL,
-    response: response,
-    message: message,
-  };
-};
 //  Email & SignUp Validdation for signup
 const validateemailandpasswordInit = (response, message) => {
   return {
@@ -92,7 +84,11 @@ const validateEmailAndPasswordFail = (response, message) => {
   return {
     type: actions.VALIDATE_EMAIL_AND_PASSWORD_FAIL,
     response: response,
-    message: message,
+    // same wording as FRMU; shown under the field, not as a toast
+    message:
+      message === "User / Password must not be empty"
+        ? "Password must not be empty"
+        : message,
   };
 };
 // SignUp Request
@@ -328,56 +324,15 @@ const refreshToken = (props) => {
       });
   };
 };
-// Email Validdation for signup
+// Email check for sign-up (step 1). The NBA backend has no working
+// ValidateEmailFromAD (declared, never implemented: it always answers 400), so
+// it isn't called. The page has already checked the email format (@hbl.com),
+// and step 2 (ValidateEmailAndPasswordFromAD) does the real check: it refuses
+// an email that already belongs to an NBA user.
 const validateEmailAddress = (UserData) => {
-  console.log("in email", UserData);
-  let data = {
-    UserName: UserData,
-  };
   return async (dispatch) => {
     dispatch(validateemailaddressInit());
-    let form = new FormData();
-    form.append("RequestMethod", validateemail.RequestMethod);
-    form.append("RequestData", JSON.stringify(data));
-    await axios({
-      method: "post",
-      url: authenticationApi,
-      data: form,
-    })
-      .then((response) => {
-        console.log(response.data);
-        if (response.data.responseCode === 400 || !response.data.responseResult) {
-          // ValidateEmailFromAD isn't implemented on the NBA backend (always
-          // 400): treat that as "can't verify" and let sign-up continue.
-          dispatch(validateEmailAddressSuccess({}, "Email could not be verified"));
-        } else if (response.data.responseResult.isExecuted === true) {
-          console.log("true", response.data);
-          dispatch(
-            validateEmailAddressSuccess(
-              response.data.responseResult,
-              "validate Email Successfully"
-            )
-          );
-
-          console.log(response);
-        } else {
-          console.log("false", response.data);
-          dispatch(
-            validateEmailAddressFail(
-              response.data.responseResult,
-              "User could not be verified"
-            )
-          );
-        }
-      })
-      .catch((response) => {
-        // Same "can't verify" case when the 400 comes as the HTTP status.
-        if (response && response.response && response.response.status === 400) {
-          dispatch(validateEmailAddressSuccess({}, "Email could not be verified"));
-          return;
-        }
-        dispatch(SomeThingWentWrong(response));
-      });
+    dispatch(validateEmailAddressSuccess({}, ""));
   };
 };
 //  Email & SignUp Validdation for signup

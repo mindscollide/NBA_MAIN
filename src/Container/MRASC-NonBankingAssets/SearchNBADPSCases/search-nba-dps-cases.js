@@ -238,7 +238,7 @@ const SearchNBADPSCasesMRASC = () => {
       ),
     },
     {
-      title: "Misys Code",
+      title: "Bank Code",
       dataIndex: "miSysCode",
       key: "miSysCode",
       align: "center",
@@ -413,12 +413,12 @@ const SearchNBADPSCasesMRASC = () => {
         <Row gutter={[16, 16]}>
           <Col xl={6} lg={6} sm={24}>
           <label>
-              <b className={styles["MRASCSearchNbaFonts"]}>Misys Code</b>
+              <b className={styles["MRASCSearchNbaFonts"]}>Bank Code</b>
             </label>
             <TextField
               name={"MiSysCode"}
               fullWidth
-              placeholder={"Misys Code"}
+              placeholder={"Bank Code"}
               // label="Misys Code"
               size="small"
               value={searchData.MiSysCode}

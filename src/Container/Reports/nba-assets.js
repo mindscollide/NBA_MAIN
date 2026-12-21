@@ -277,7 +277,7 @@ const NBAAssetsReports = () => {
           <TextField
             fullWidth
             name={"MiSysCode"}
-            label="Misys Customer Code"
+            label="Bank Customer Code"
             size="small"
             textLength={20}
             minLength={20}
@@ -311,11 +311,10 @@ const NBAAssetsReports = () => {
             value={searchData.BorrowerName}
           />
         </Col>
-        <Col xl={6} lg={6} sm={24}>
-          <label>
-            <b className={styles["font"]}>Date of Acquisition</b>
-          </label>
+        <Col xl={6} lg={6} sm={24} className={styles["mysisCustomer"]}>
+          {/* label on the border, like the text fields beside it */}
           <StartToEndDate
+            label="Date of Acquisition"
             width="100%!important"
             size="large"
             change={setDate}

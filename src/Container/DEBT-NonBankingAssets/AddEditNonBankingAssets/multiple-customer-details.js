@@ -172,7 +172,7 @@ const MultipleCustomerDetails = ({
                   <Col xl={8} lg={8} sm={24} xs={24}>
                     <TextField
                       size="small"
-                      label="Misys Customer Code"
+                      label="Bank Customer Code"
                       fullWidth
                       textLength={7}
                       value={list.MisysCode}
@@ -182,7 +182,7 @@ const MultipleCustomerDetails = ({
                     {/* <div>
                 <InputWithBtn
                   isUpperCase={true}
-                  label="Misys Customer Code"
+                  label="Bank Customer Code"
                   fullWidth
                   textFieldSize="small"
                   autoComplete="off"
@@ -303,7 +303,7 @@ const MultipleCustomerDetails = ({
                   <Col xl={8} lg={8} sm={24} xs={24}>
                     <TextField
                       size="small"
-                      label="Misys Customer Code"
+                      label="Bank Customer Code"
                       fullWidth
                       textLength={7}
                       value={list.MisysCode}
@@ -313,7 +313,7 @@ const MultipleCustomerDetails = ({
                     {/* <div>
                 <InputWithBtn
                   isUpperCase={true}
-                  label="Misys Customer Code"
+                  label="Bank Customer Code"
                   fullWidth
                   textFieldSize="small"
                   autoComplete="off"

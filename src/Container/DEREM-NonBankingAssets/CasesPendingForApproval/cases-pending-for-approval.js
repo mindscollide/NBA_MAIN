@@ -301,7 +301,7 @@ const CasesPendingForApprovalNBADEREM = () => {
       ),
     },
     {
-      title: "Misys Code",
+      title: "Bank Code",
       dataIndex: "miSysCode",
       key: "miSysCode",
       align: "center",

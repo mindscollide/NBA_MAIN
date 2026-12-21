@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import styles from "./style.module.css";
-import { APP_NAME } from "../../../Common/app-name";
 
 // Which auth page was shown last in this tab. Arriving at the other one slides
 // the panel across however the switch happened (panel button, Go Back,
@@ -59,7 +58,7 @@ const AuthLayout = ({ mode, onSwitch, switchRef, children }) => {
       } ${expanding ? styles.expanding : ""}`}
     >
       <section className={styles.formSide}>
-        <div className={styles.brand}>{APP_NAME}</div>
+        {/* portal name now shown above each form's title (as in FRMU) */}
         <div className={styles.formInner}>{children}</div>
       </section>
 

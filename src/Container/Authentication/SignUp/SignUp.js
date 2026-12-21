@@ -28,6 +28,7 @@ import {
   validEmailAddress,
 } from "../../../Common/Functions/validations";
 import { validateemail } from "../../../Common/Api/apis-config";
+import { APP_NAME } from "../../../Common/app-name";
 
 // import ripple from "../../../assets/images/ripple"
 
@@ -55,6 +56,8 @@ const SignUp = () => {
   const [roleValue, setRoleValue] = useState([]);
   const [rolesName, setRolesName] = useState([]);
   const [credentialsp, setCredentialsp] = useState({ fakePassword: "" });
+  // inline "Password must not be empty" under the password field (as in FRMU)
+  const [passwordError, setPasswordError] = useState("");
   const [credentials, setCredentials] = useState({
     emailAddress: {
       content: "",
@@ -192,6 +195,8 @@ const SignUp = () => {
     console.log(auth.ResponseMessage);
 
     if (
+      auth.ResponseMessage &&
+      auth.ResponseMessage !== "Password must not be empty" &&
       auth.ResponseMessage !==
         "User already exists in NBA System. Please use other credentials" &&
       auth.ResponseMessage !==
@@ -575,7 +580,8 @@ const SignUp = () => {
       // if (!validateEmail(email) && email !== "") {
       // setEmailAfterVerifyError("Enter your correct LogIn Id");
       // } else if (credentials.emailAddress.content == "") {
-      setEmailAfterVerifyError("Please enter Email Address");
+      setPasswordError("");
+      setEmailAfterVerifyError("Please enter LDAP ID");
       // }
       // --end--
       console.log("pahlay");
@@ -590,8 +596,20 @@ const SignUp = () => {
       });
       // console.log(credentials.emailAddress.isFail)
     }
+    // LDAP ID given but no password: show the error under the password field
+    // only, without calling the backend (whose "User / Password must not be
+    // empty" reply used to show as an auto-disappearing message)
+    else if (password === "") {
+      setPasswordError("Password must not be empty");
+      setCredentials({
+        ...credentials,
+        emailAddress: { ...credentials.emailAddress, isFail: false },
+      });
+      return;
+    }
     // if (validateEmail(email))
     else {
+      setPasswordError("");
       console.log("pahlay 2");
       dispatch(validateEmailAndPassword(email, password));
       setCredentials({
@@ -616,6 +634,7 @@ const SignUp = () => {
         switchRef={switchToLogin}
       >
         <div className={styles.signupForm}>
+          <h1 className={styles.formTitle}>{APP_NAME}</h1>
           <h1 className={styles.formTitle}>Create Account</h1>
           <p className={styles.formSubtitle}>
             Send a signup request with your LDAP ID
@@ -660,6 +679,7 @@ const SignUp = () => {
                   )
                 }
               />
+              {passwordError && <ErrorBar errorText={passwordError} />}
               {/* ErrorBar of Email */}
               {credentials.password.isFail && (
                 <ErrorBar errorText="This is a error" />

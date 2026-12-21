@@ -97,7 +97,7 @@ const SearchNBADPSCasesRASC = () => {
       ),
     },
     {
-      title: "Misys Company Code",
+      title: "Bank Company Code",
       dataIndex: "miSysCode",
       key: "miSysCode",
       align: "center",
